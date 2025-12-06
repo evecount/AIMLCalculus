@@ -14,10 +14,10 @@ import type { PracticeProblem, Topic } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { CheckCircle2, ChevronRight, FileText, BookOpen, BrainCircuit, MessageSquareQuote, Lightbulb } from 'lucide-react';
 import { useState } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from './ui/button';
 import { LectureNotes } from './lecture-notes';
-import { DialogTrigger } from './ui/dialog';
+
 
 function PracticeProblemView({ problem, index }: { problem: PracticeProblem, index: number }) {
   const [showAnswer, setShowAnswer] = useState(false);
@@ -72,7 +72,7 @@ function TopicDetails({ topic }: { topic: Topic }) {
         <p className="text-muted-foreground text-sm">{topic.engineersTranslation}</p>
       </div>
 
-      <LectureNotes unit={topic.id.split('-')[0]} />
+      <LectureNotes topic={topic} />
 
       {topic.practiceProblems.length > 0 && (
         <div className="space-y-3 pt-4 border-t">
