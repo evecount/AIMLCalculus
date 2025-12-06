@@ -13,8 +13,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { BookOpen, Target, GraduationCap, User, LogOut, LogIn } from 'lucide-react';
-import { Logo } from '../icons';
+import { BookOpen, Target, GraduationCap, User, LogOut, LogIn, Infinity } from 'lucide-react';
+
 import Link from 'next/link';
 import { Button } from '../ui/button';
 import { usePathname } from 'next/navigation';
@@ -57,8 +57,8 @@ export function Header() {
     {/* Desktop Header */}
     <header className="sticky top-0 z-30 hidden h-16 items-center gap-6 border-b bg-background px-4 md:flex sm:px-6">
         <Link href="/" className="flex items-center gap-2 font-semibold">
-            <Logo className="h-7 w-7 text-primary" />
-            <span className="text-xl font-bold text-primary">Julius</span>
+            <Infinity className="h-7 w-7 text-primary" />
+            <span className="text-xl font-bold text-primary">JULIUS</span>
         </Link>
         <nav className="flex items-center gap-4">
             {navItems.map((item) => (
