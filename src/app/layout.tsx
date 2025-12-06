@@ -4,6 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { MainLayout } from '@/components/layout/main-layout';
 import { ProgressProvider } from '@/contexts/progress-context';
 import { syllabus } from '@/lib/syllabus';
+import { FirebaseClientProvider } from '@/firebase/client-provider';
 
 export const metadata: Metadata = {
   title: 'Calculus Conqueror',
@@ -28,11 +29,13 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body">
-        <ProgressProvider totalTopics={totalTopics}>
-          <MainLayout>
-            {children}
-          </MainLayout>
-        </ProgressProvider>
+        <FirebaseClientProvider>
+          <ProgressProvider totalTopics={totalTopics}>
+            <MainLayout>
+              {children}
+            </MainLayout>
+          </ProgressProvider>
+        </FirebaseClientProvider>
         <Toaster />
       </body>
     </html>
