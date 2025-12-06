@@ -8,14 +8,16 @@ export type Topic = {
   id: string;
   title: string;
   sources: string[];
-  practiceProblems: PracticeProblem[];
   academicStandard: string;
   engineersTranslation: string;
+  pythonImplementation?: string;
+  sqlContext?: string;
   lecture: string;
+  practiceProblems: PracticeProblem[];
 };
 
 export type Unit = {
-  id: string;
+  id:string;
   title: string;
   unitNumber: number;
   description: string;

@@ -12,11 +12,12 @@ import { useProgress } from '@/contexts/progress-context';
 import { syllabus } from '@/lib/syllabus';
 import type { PracticeProblem, Topic } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { CheckCircle2, ChevronRight, FileText, BookOpen, BrainCircuit, MessageSquareQuote, Lightbulb, GraduationCap } from 'lucide-react';
+import { CheckCircle2, ChevronRight, FileText, BookOpen, BrainCircuit, MessageSquareQuote, Lightbulb, GraduationCap, Code2, Database, BookCopy } from 'lucide-react';
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from './ui/button';
-import { LectureNotes } from './lecture-notes';
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 
 
 function PracticeProblemView({ problem, index }: { problem: PracticeProblem, index: number }) {
@@ -54,46 +55,100 @@ function PracticeProblemView({ problem, index }: { problem: PracticeProblem, ind
 
 function parseContent(content: string) {
     if (!content) return '';
-    return content.split('\n').map((line, index) => {
+    
+    let parsedContent = content;
+
+    // Handle code blocks first to avoid conflicts with other syntax
+    parsedContent = parsedContent.replace(/```(python|sql|)\n([\s\S]*?)```/g, (match, lang, code) => {
+        const language = lang || 'shell';
+        return `<pre class="bg-card-foreground/5 p-3 rounded-md my-4 overflow-x-auto"><code class="language-${language} text-sm font-mono">${code.trim()}</code></pre>`;
+    });
+
+    parsedContent = parsedContent.split('\n').map((line, index) => {
+        if (line.trim().startsWith('<pre')) return line; // Don't wrap preformatted code
         // This is a very basic parser, can be expanded
         line = line.replace(/`(.*?)`/g, '<code class="px-1 py-0.5 bg-muted rounded-sm font-mono text-sm text-accent">$1</code>');
-        return `<p class="mb-2">${line}</p>`;
+        line = line.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        return `<p class="mb-2 last:mb-0">${line}</p>`;
     }).join('');
-}
 
+    return parsedContent;
+}
 
 function TopicDetails({ topic }: { topic: Topic }) {
   return (
-    <div className="space-y-6 pt-2">
-      <div className="rounded-lg border bg-card-foreground/5 p-4">
-        <h4 className="font-semibold text-primary mb-2 flex items-center gap-2">
-            <GraduationCap className="h-5 w-5" />
-            The Academic Standard
-        </h4>
-        <div className="text-muted-foreground text-sm prose prose-sm dark:prose-invert max-w-none prose-code:text-accent" dangerouslySetInnerHTML={{ __html: parseContent(topic.academicStandard) }} />
-      </div>
-
-       <div className="rounded-lg border bg-card-foreground/5 p-4">
-        <h4 className="font-semibold text-accent mb-2 flex items-center gap-2">
-            <BrainCircuit className="h-5 w-5" />
-            The Engineer's Translation
-        </h4>
-        <div className="text-muted-foreground text-sm prose prose-sm dark:prose-invert max-w-none prose-code:text-accent" dangerouslySetInnerHTML={{ __html: parseContent(topic.engineersTranslation) }} />
-      </div>
-
-      <LectureNotes topic={topic} />
-
-      {topic.practiceProblems.length > 0 && (
-        <div className="space-y-3 pt-4 border-t">
-          <h4 className="font-semibold">Practice Problems</h4>
-          {topic.practiceProblems.map((problem, index) => (
-            <PracticeProblemView key={index} problem={problem} index={index} />
-          ))}
+    <Tabs defaultValue="math" className="w-full">
+      <TabsList className="grid w-full grid-cols-3">
+        <TabsTrigger value="math"><BookCopy className="mr-2 h-4 w-4"/>The Math</TabsTrigger>
+        <TabsTrigger value="code" disabled={!topic.pythonImplementation}><Code2 className="mr-2 h-4 w-4"/>The Code</TabsTrigger>
+        <TabsTrigger value="data" disabled={!topic.sqlContext}><Database className="mr-2 h-4 w-4"/>The Data</TabsTrigger>
+      </TabsList>
+      <TabsContent value="math" className="mt-4 space-y-6">
+        <div className="rounded-lg border bg-card-foreground/5 p-4">
+          <h4 className="font-semibold text-primary mb-2 flex items-center gap-2">
+              <GraduationCap className="h-5 w-5" />
+              The Academic Standard
+          </h4>
+          <div className="text-muted-foreground text-sm prose prose-sm dark:prose-invert max-w-none prose-code:text-accent" dangerouslySetInnerHTML={{ __html: parseContent(topic.academicStandard) }} />
         </div>
-      )}
-    </div>
+
+        <div className="rounded-lg border bg-card-foreground/5 p-4">
+          <h4 className="font-semibold text-accent mb-2 flex items-center gap-2">
+              <BrainCircuit className="h-5 w-5" />
+              The Engineer's Translation
+          </h4>
+          <div className="text-muted-foreground text-sm prose prose-sm dark:prose-invert max-w-none prose-code:text-accent" dangerouslySetInnerHTML={{ __html: parseContent(topic.engineersTranslation) }} />
+        </div>
+
+        {topic.lecture && (
+            <div className="pt-4 border-t">
+            <h3 className="font-semibold text-lg mb-4 flex items-center gap-2">
+                <BookOpen className="h-5 w-5" />
+                Lecture Notes
+            </h3>
+            <div 
+                className="prose prose-sm dark:prose-invert max-w-none text-foreground prose-headings:text-primary prose-strong:text-accent prose-code:text-accent"
+                dangerouslySetInnerHTML={{ __html: parseContent(topic.lecture) }}
+            />
+            </div>
+        )}
+        
+        {topic.practiceProblems.length > 0 && (
+          <div className="space-y-3 pt-4 border-t">
+            <h4 className="font-semibold">Practice Problems</h4>
+            {topic.practiceProblems.map((problem, index) => (
+              <PracticeProblemView key={index} problem={problem} index={index} />
+            ))}
+          </div>
+        )}
+
+      </TabsContent>
+      <TabsContent value="code" className="mt-4">
+        {topic.pythonImplementation && (
+             <div className="rounded-lg border bg-card-foreground/5 p-4">
+                <h4 className="font-semibold text-primary mb-2 flex items-center gap-2">
+                    <Code2 className="h-5 w-5" />
+                    Python Implementation
+                </h4>
+                <div className="text-muted-foreground text-sm prose prose-sm dark:prose-invert max-w-none prose-code:text-accent" dangerouslySetInnerHTML={{ __html: parseContent(topic.pythonImplementation) }} />
+            </div>
+        )}
+      </TabsContent>
+      <TabsContent value="data" className="mt-4">
+        {topic.sqlContext && (
+             <div className="rounded-lg border bg-card-foreground/5 p-4">
+                <h4 className="font-semibold text-primary mb-2 flex items-center gap-2">
+                    <Database className="h-5 w-5" />
+                    SQL Context
+                </h4>
+                <div className="text-muted-foreground text-sm prose prose-sm dark:prose-invert max-w-none prose-code:text-accent" dangerouslySetInnerHTML={{ __html: parseContent(topic.sqlContext) }} />
+            </div>
+        )}
+      </TabsContent>
+    </Tabs>
   );
 }
+
 
 export default function SyllabusView() {
   const { toggleTopic, isCompleted } = useProgress();

@@ -1,3 +1,4 @@
+
 import type { Syllabus } from '@/lib/types';
 
 export const syllabus: Syllabus = [
@@ -13,7 +14,48 @@ export const syllabus: Syllabus = [
         sources: ['ML Foundations'],
         academicStandard: 'A limit is the value a function *intends* to reach at a certain point, even if it can\'t technically exist there. We write this as `lim(x→c) f(x) = L`. This means as \'x\' (your position) gets infinitely close to \'c\', the output f(x) gets infinitely close to \'L\'. The limit only exists if you arrive at the same spot from both the left and the right.',
         engineersTranslation: 'This is the core logic that allows a machine learning model to learn. Think of the "loss function" as a hilly landscape, and your model is a ball rolling downhill to find the lowest point (the minimum error). To know which way to roll, the model needs to know the slope of the hill *at its current position*. The concept of a "limit" is the mathematical trick that allows us to find this slope by seeing what happens as we get *infinitesimally close* to our current position. This slope is the **gradient**, and without it, the entire process of "gradient descent" would be impossible.',
-        lecture: `Imagine walking on a path towards a rickety bridge. You can't step *on* the bridge, but you can get infinitely close to the edge from both sides. The "limit" is the exact spot your foot would have landed if the bridge were solid. This concept of getting "infinitely close" is the heart of calculus and, surprisingly, the heart of how AI learns. Every time a model like ChatGPT learns, it's calculating a "gradient," which is just a very fancy word for slope. But how do you find the slope of a single point on a curve? You can't. You need two points. Limits are the clever workaround: we find the slope between our current point and another point that we move infinitely close to it. This gives us the "instantaneous slope," or the gradient, which tells the model exactly which way is "downhill" to reduce its error.`,
+        pythonImplementation: `We can demonstrate a limit by seeing how a function behaves as we approach a certain point.
+\`\`\`python
+# Let's evaluate the limit of f(x) = (x^2 - 4) / (x - 2) as x approaches 2.
+# Direct substitution gives 0/0, which is indeterminate.
+
+def f(x):
+  if x == 2:
+    return "undefined"
+  return (x**2 - 4) / (x - 2)
+
+# Let's test values very close to 2
+print(f"f(1.9)   = {f(1.9)}")
+print(f"f(1.99)  = {f(1.99)}")
+print(f"f(1.999) = {f(1.999)}")
+print("...")
+print(f"f(2.001) = {f(2.001)}")
+print(f"f(2.01)  = {f(2.01)}")
+print(f"f(2.1)   = {f(2.1)}")
+
+# Output shows the function value gets closer and closer to 4.
+\`\`\``,
+        sqlContext: `The concept of "approaching" a value is rare in standard SQL, which deals with finite, discrete datasets. However, you can simulate it when working with series data, like user activity logs. Imagine wanting to find the "stable" state of a user's daily activity.
+\`\`\`sql
+-- Find the average number of actions for a user in the days leading up to a specific event
+SELECT
+    AVG(actions_count) AS avg_actions_before_event
+FROM
+    daily_user_activity
+WHERE
+    user_id = '123'
+    AND event_date < '2023-10-26'
+    AND event_date >= '2023-10-26'::date - INTERVAL '30 days';
+-- By changing the INTERVAL (30, 10, 5, 1 day), you are "approaching" the event date,
+-- and the AVG() value is your "limit".
+\`\`\``,
+        lecture: `Imagine you're trying to find the exact speed of a car at a single instant. If you only look at one photo, the car is frozen, and its speed is zero. To find its speed, you instinctively need two photos, a start and end point, to calculate \`distance / time\`. But what if you want the speed at the *exact* moment of the first photo?
+
+This is the paradox that limits solve.
+
+Calculus says, "Okay, let's take a second photo, but let's take it *infinitesimally* close to the first one." We move the second point so close to the first that the distance and time between them are almost zero, but not quite. The limit is the value that this speed calculation *approaches* as the time gap shrinks towards nothing.
+
+In Machine Learning, this isn't just a philosophical exercise; it's the engine of learning. A model's "loss function" is a complex, high-dimensional landscape. To train the model (i.e., to find the lowest point in this landscape), we need to know the slope, or **gradient**, at our current position. Just like with the car, we can't find the slope at a single point. So we use the concept of a limit to calculate the slope between our current point and another point infinitesimally close to it. This gives us the "instantaneous slope," which tells the model the exact direction of "downhill" to take its next step. Without limits, there is no gradient, and without gradients, there is no Gradient Descent, which means no deep learning.`,
         practiceProblems: [
           { question: 'Evaluate lim (x->2) of (x^2 - 4)/(x - 2).', difficulty: 'Easy', answer: 'Factor the numerator to (x-2)(x+2), cancel (x-2), then substitute x=2 into (x+2) to get 4.' },
           { question: 'Given the graph of an activation function, find the limit as x approaches 0.', difficulty: 'Easy', answer: 'Visually inspect the y-value the function approaches from both the left and the right of x=0. If they meet, that is the limit.' },
