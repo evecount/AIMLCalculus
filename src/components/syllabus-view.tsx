@@ -73,7 +73,7 @@ export default function SyllabusView() {
   return (
     <div>
       <header className="mb-6">
-        <h1 className="text-3xl font-bold tracking-tight">Calculus for Machine Learning</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Julius</h1>
         <p className="text-muted-foreground">Mastering calculus by building the tools to teach it, with a focus on AI/ML applications.</p>
       </header>
       <Accordion type="single" collapsible className="w-full space-y-4">
