@@ -14,6 +14,8 @@ import type { Topic } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { CheckCircle2, ChevronRight, FileText } from 'lucide-react';
 import { useState } from 'react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Button } from './ui/button';
 
 function TopicDetails({ topic }: { topic: Topic }) {
   return (
@@ -44,84 +46,80 @@ function TopicDetails({ topic }: { topic: Topic }) {
 
 export default function SyllabusView() {
   const { toggleTopic, isCompleted } = useProgress();
-  const [openTopic, setOpenTopic] = useState<string | null>(null);
+  const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
+
+  const findTopic = (topicId: string) => {
+    return syllabus.flatMap(unit => unit.topics).find(t => t.id === topicId);
+  }
 
   return (
-    <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-      <div className="md:col-span-2">
-        <header className="mb-6">
-          <h1 className="text-3xl font-bold tracking-tight">Syllabus Breakdown</h1>
-          <p className="text-muted-foreground">Master every unit from the AP Calculus BC & Kaplan syllabi.</p>
-        </header>
-        <Accordion type="single" collapsible className="w-full space-y-4">
-          {syllabus.map((unit) => (
-            <AccordionItem value={unit.id} key={unit.id} className="rounded-lg border bg-card shadow-sm">
-              <AccordionTrigger className="p-6 text-lg font-semibold hover:no-underline">
-                <div className="flex items-center gap-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    {unit.unitNumber}
+    <div>
+      <header className="mb-6">
+        <h1 className="text-3xl font-bold tracking-tight">Syllabus Breakdown</h1>
+        <p className="text-muted-foreground">Master every unit from the AP Calculus BC & Kaplan syllabi.</p>
+      </header>
+      <Accordion type="single" collapsible className="w-full space-y-4">
+        {syllabus.map((unit) => (
+          <AccordionItem value={unit.id} key={unit.id} className="rounded-lg border bg-card shadow-sm">
+            <AccordionTrigger className="p-6 text-lg font-semibold hover:no-underline">
+              <div className="flex items-center gap-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  {unit.unitNumber}
+                </div>
+                <span>{unit.title}</span>
+              </div>
+            </AccordionTrigger>
+            <AccordionContent className="border-t">
+              <div className="divide-y">
+                {unit.topics.map((topic) => (
+                  <div key={topic.id} className="grid grid-cols-[auto_1fr_auto] items-center gap-4 p-4 hover:bg-muted/50">
+                    <Checkbox
+                      id={`topic-${topic.id}`}
+                      checked={isCompleted(topic.id)}
+                      onCheckedChange={() => toggleTopic(topic.id)}
+                      className="h-5 w-5"
+                    />
+                    <label htmlFor={`topic-${topic.id}`} className="cursor-pointer font-medium">
+                      {topic.title}
+                    </label>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setSelectedTopic(topic)}
+                      className="flex items-center gap-1 text-sm text-primary hover:underline"
+                    >
+                      Details <ChevronRight className="h-4 w-4" />
+                    </Button>
                   </div>
-                  <span>{unit.title}</span>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="border-t">
-                <div className="divide-y">
-                  {unit.topics.map((topic) => (
-                    <div key={topic.id} className="grid grid-cols-[auto_1fr_auto] items-center gap-4 p-4 hover:bg-muted/50">
-                      <Checkbox
-                        id={`topic-${topic.id}`}
-                        checked={isCompleted(topic.id)}
-                        onCheckedChange={() => toggleTopic(topic.id)}
-                        className="h-5 w-5"
-                      />
-                      <label htmlFor={`topic-${topic.id}`} className="cursor-pointer font-medium">
-                        {topic.title}
-                      </label>
-                      <button
-                        onClick={() => setOpenTopic(topic.id)}
-                        className="flex items-center gap-1 text-sm text-primary hover:underline"
-                      >
-                        Details <ChevronRight className="h-4 w-4" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </div>
+                ))}
+              </div>
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
 
-      <aside className="sticky top-20 h-fit rounded-lg border bg-card p-6 shadow-sm">
-        {openTopic ? (
-          (() => {
-            const topic = syllabus
-              .flatMap((unit) => unit.topics)
-              .find((t) => t.id === openTopic);
-            if (!topic) return null;
-            return (
-              <div className="flex flex-col">
-                <div className="flex items-start justify-between gap-4">
-                    <h3 className="text-xl font-bold">{topic.title}</h3>
-                    <CheckCircle2 className={cn("h-6 w-6 flex-shrink-0", isCompleted(topic.id) ? 'text-accent' : 'text-muted-foreground/50')} />
-                </div>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {topic.sources.map(source => (
+      <Dialog open={!!selectedTopic} onOpenChange={(isOpen) => !isOpen && setSelectedTopic(null)}>
+        <DialogContent className="sm:max-w-[625px]">
+          {selectedTopic && (
+            <>
+              <DialogHeader>
+                <DialogTitle className="flex items-start justify-between gap-4 pr-10">
+                  <span className='text-xl font-bold'>{selectedTopic.title}</span>
+                   <CheckCircle2 className={cn("h-6 w-6 flex-shrink-0", isCompleted(selectedTopic.id) ? 'text-accent' : 'text-muted-foreground/50')} />
+                </DialogTitle>
+                 <div className="mt-2 flex flex-wrap gap-2">
+                  {selectedTopic.sources.map(source => (
                     <Badge key={source} variant="outline">{source}</Badge>
                   ))}
                 </div>
-                <hr className="my-4" />
-                <TopicDetails topic={topic} />
+              </DialogHeader>
+              <div className="max-h-[70vh] overflow-y-auto pr-4">
+                <TopicDetails topic={selectedTopic} />
               </div>
-            );
-          })()
-        ) : (
-          <div className="text-center text-muted-foreground">
-            <h3 className="text-lg font-semibold text-foreground">Concept Details</h3>
-            <p className="mt-2">Select "Details" on any topic to see its full explanation and practice problems here.</p>
-          </div>
-        )}
-      </aside>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
