@@ -10,12 +10,16 @@ if (firebaseConfigString) {
   try {
     firebaseConfig = JSON.parse(firebaseConfigString);
   } catch (error) {
-    console.error("Failed to parse Firebase config:", error);
-    // It's possible the string is double-quoted, so let's try parsing it again.
+    // It's possible the string is double-quoted or has other formatting issues.
+    // This is a more robust way to handle it.
     try {
-        firebaseConfig = JSON.parse(JSON.parse(`"${firebaseConfigString}"`));
+      // Attempt to clean up and parse a potentially problematic string.
+      const cleanedString = firebaseConfigString
+        .replace(/^"|"$/g, '') // Remove start/end quotes
+        .replace(/\\"/g, '"'); // Un-escape inner quotes
+      firebaseConfig = JSON.parse(cleanedString);
     } catch (e) {
-        console.error("Failed to parse Firebase config on second attempt:", e);
+      console.error("Failed to parse Firebase config even after cleaning:", e);
     }
   }
 }
