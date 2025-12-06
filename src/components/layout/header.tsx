@@ -58,10 +58,7 @@ export function Header() {
     <header className="sticky top-0 z-30 hidden h-16 items-center gap-6 border-b bg-background px-4 md:flex sm:px-6">
         <Link href="/" className="flex items-center gap-2 font-semibold">
             <Logo className="h-7 w-7 text-primary" />
-            <div className="flex flex-col items-start">
-              <span className="text-lg text-primary">Calculus</span>
-              <span className="text-sm font-medium text-foreground -mt-1">Conqueror</span>
-            </div>
+            <span className="text-xl font-bold text-primary">Julius</span>
         </Link>
         <nav className="flex items-center gap-4">
             {navItems.map((item) => (

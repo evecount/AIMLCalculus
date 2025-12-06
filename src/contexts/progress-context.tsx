@@ -14,7 +14,7 @@ interface ProgressContextType {
 
 const ProgressContext = createContext<ProgressContextType | undefined>(undefined);
 
-const LOCAL_STORAGE_KEY = 'calculus-conqueror-progress';
+const LOCAL_STORAGE_KEY = 'julius-progress';
 
 export function ProgressProvider({ children, totalTopics }: { children: ReactNode; totalTopics: number }) {
   const { user, loading: userLoading } = useUser();

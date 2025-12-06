@@ -7,8 +7,8 @@ import { syllabus } from '@/lib/syllabus';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 
 export const metadata: Metadata = {
-  title: 'Calculus Conqueror',
-  description: 'Your ultimate guide to mastering AP Calculus BC.',
+  title: 'Julius',
+  description: 'Your AI partner for mastering calculus for machine learning.',
 };
 
 const totalTopics = syllabus.flatMap(unit => unit.topics).length;
