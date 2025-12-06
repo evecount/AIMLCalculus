@@ -12,35 +12,14 @@ import { useProgress } from '@/contexts/progress-context';
 import { syllabus } from '@/lib/syllabus';
 import type { Topic } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { CheckCircle2, ChevronRight, FileText, BookOpen, Loader2, MessageSquareQuote, BrainCircuit } from 'lucide-react';
+import { CheckCircle2, ChevronRight, FileText, BookOpen, BrainCircuit, MessageSquareQuote } from 'lucide-react';
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from './ui/button';
-import { generateLecture } from '@/app/actions';
-import { Separator } from './ui/separator';
-import { Skeleton } from './ui/skeleton';
+import { LectureNotes } from './lecture-notes';
+
 
 function TopicDetails({ topic }: { topic: Topic }) {
-  const [lecture, setLecture] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const handleGetLecture = async () => {
-    setIsLoading(true);
-    setError(null);
-    setLecture(null);
-    const result = await generateLecture({
-      topicTitle: topic.title,
-      topicDescription: topic.academicStandard,
-    });
-    if (result.success) {
-      setLecture(result.lecture!);
-    } else {
-      setError(result.error!);
-    }
-    setIsLoading(false);
-  };
-
   return (
     <div className="space-y-6 pt-2">
       <div>
@@ -59,35 +38,7 @@ function TopicDetails({ topic }: { topic: Topic }) {
         <p className="text-muted-foreground text-sm">{topic.engineersTranslation}</p>
       </div>
 
-      <Button onClick={handleGetLecture} disabled={isLoading} size="sm">
-        {isLoading ? (
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-        ) : (
-            <BookOpen className="mr-2 h-4 w-4" />
-        )}
-        Request Lecture from Professor
-      </Button>
-
-      {isLoading && (
-          <div className="space-y-2 pt-4">
-            <h3 className="font-semibold text-lg mb-2">Generating Lecture...</h3>
-            <Skeleton className="h-4 w-3/4" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-1/2" />
-          </div>
-      )}
-
-      {error && <p className="text-destructive text-sm">{error}</p>}
-      
-      {lecture && (
-        <div className="pt-4 border-t">
-            <h3 className="font-semibold text-lg mb-2">Professor's Lecture</h3>
-             <div className="prose prose-sm max-w-none text-foreground whitespace-pre-wrap">
-                {lecture}
-            </div>
-        </div>
-      )}
+      <LectureNotes unit={topic.id.split('-')[0]} />
 
       {topic.practiceProblems.length > 0 && (
         <div className="space-y-3 pt-4 border-t">
