@@ -7,8 +7,10 @@ export type Topic = {
   id: string;
   title: string;
   description: string;
-  sources: ('AP' | 'Kaplan')[];
+  sources: string[];
   practiceProblems: PracticeProblem[];
+  academicStandard: string;
+  engineersTranslation: string;
 };
 
 export type Unit = {
