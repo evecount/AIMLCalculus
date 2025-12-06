@@ -12,7 +12,7 @@ import { useProgress } from '@/contexts/progress-context';
 import { syllabus } from '@/lib/syllabus';
 import type { PracticeProblem, Topic } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { CheckCircle2, ChevronRight, FileText, BookOpen, BrainCircuit, MessageSquareQuote, Lightbulb } from 'lucide-react';
+import { CheckCircle2, ChevronRight, FileText, BookOpen, BrainCircuit, MessageSquareQuote, Lightbulb, GraduationCap } from 'lucide-react';
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from './ui/button';
@@ -52,24 +52,33 @@ function PracticeProblemView({ problem, index }: { problem: PracticeProblem, ind
   );
 }
 
+function parseContent(content: string) {
+    if (!content) return '';
+    return content.split('\n').map((line, index) => {
+        // This is a very basic parser, can be expanded
+        line = line.replace(/`(.*?)`/g, '<code class="px-1 py-0.5 bg-muted rounded-sm font-mono text-sm text-accent">$1</code>');
+        return `<p class="mb-2">${line}</p>`;
+    }).join('');
+}
+
 
 function TopicDetails({ topic }: { topic: Topic }) {
   return (
     <div className="space-y-6 pt-2">
-      <div>
+      <div className="rounded-lg border bg-card-foreground/5 p-4">
         <h4 className="font-semibold text-primary mb-2 flex items-center gap-2">
-            <MessageSquareQuote className="h-5 w-5" />
+            <GraduationCap className="h-5 w-5" />
             The Academic Standard
         </h4>
-        <p className="text-muted-foreground text-sm">{topic.academicStandard}</p>
+        <div className="text-muted-foreground text-sm prose prose-sm dark:prose-invert max-w-none prose-code:text-accent" dangerouslySetInnerHTML={{ __html: parseContent(topic.academicStandard) }} />
       </div>
 
-       <div>
+       <div className="rounded-lg border bg-card-foreground/5 p-4">
         <h4 className="font-semibold text-accent mb-2 flex items-center gap-2">
             <BrainCircuit className="h-5 w-5" />
             The Engineer's Translation
         </h4>
-        <p className="text-muted-foreground text-sm">{topic.engineersTranslation}</p>
+        <div className="text-muted-foreground text-sm prose prose-sm dark:prose-invert max-w-none prose-code:text-accent" dangerouslySetInnerHTML={{ __html: parseContent(topic.engineersTranslation) }} />
       </div>
 
       <LectureNotes topic={topic} />
@@ -115,7 +124,7 @@ export default function SyllabusView() {
                     else setSelectedTopic(null);
                   }}>
                     <DialogTrigger asChild>
-                        <div className="grid grid-cols-[auto_1fr] items-center gap-4 p-4 hover:bg-muted/50 cursor-pointer">
+                        <div className="grid grid-cols-[auto_1fr] items-center gap-4 p-4 hover:bg-muted/50 cursor-pointer" role="button">
                             <Checkbox
                                 id={`topic-${topic.id}`}
                                 checked={isCompleted(topic.id)}
@@ -124,6 +133,7 @@ export default function SyllabusView() {
                                     e.stopPropagation();
                                     toggleTopic(topic.id);
                                 }}
+                                onClick={(e) => e.stopPropagation()}
                                 className="h-5 w-5"
                             />
                             <div className="flex justify-between items-center">

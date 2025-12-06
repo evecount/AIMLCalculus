@@ -11,6 +11,7 @@ export type Topic = {
   practiceProblems: PracticeProblem[];
   academicStandard: string;
   engineersTranslation: string;
+  lecture: string;
 };
 
 export type Unit = {
