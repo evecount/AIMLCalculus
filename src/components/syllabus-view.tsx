@@ -12,15 +12,70 @@ import { useProgress } from '@/contexts/progress-context';
 import { syllabus } from '@/lib/syllabus';
 import type { Topic } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { CheckCircle2, ChevronRight, FileText } from 'lucide-react';
+import { CheckCircle2, ChevronRight, FileText, BookOpen, Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from './ui/button';
+import { generateLecture } from '@/app/actions';
+import { Separator } from './ui/separator';
+import { Skeleton } from './ui/skeleton';
 
 function TopicDetails({ topic }: { topic: Topic }) {
+  const [lecture, setLecture] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleGetLecture = async () => {
+    setIsLoading(true);
+    setError(null);
+    setLecture(null);
+    const result = await generateLecture({
+      topicTitle: topic.title,
+      topicDescription: topic.description,
+    });
+    if (result.success) {
+      setLecture(result.lecture!);
+    } else {
+      setError(result.error!);
+    }
+    setIsLoading(false);
+  };
+
   return (
     <div className="space-y-4 pt-2">
       <p className="text-muted-foreground">{topic.description}</p>
+      
+      <Button onClick={handleGetLecture} disabled={isLoading}>
+        {isLoading ? (
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+        ) : (
+            <BookOpen className="mr-2 h-4 w-4" />
+        )}
+        Request Lecture from Professor
+      </Button>
+
+      {isLoading && (
+          <div className="space-y-2 pt-4">
+            <Skeleton className="h-4 w-3/4" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-1/2" />
+          </div>
+      )}
+
+      {error && <p className="text-destructive">{error}</p>}
+      
+      {lecture && (
+        <div className="pt-4">
+            <h3 className="font-semibold text-lg mb-2">Professor's Lecture</h3>
+             <div className="prose prose-sm max-w-none text-foreground whitespace-pre-wrap">
+                {lecture}
+            </div>
+        </div>
+      )}
+
+      <Separator className="my-6" />
+
       <div className="space-y-3">
         <h4 className="font-semibold">Practice Problems</h4>
         {topic.practiceProblems.map((problem, index) => (
@@ -47,10 +102,6 @@ function TopicDetails({ topic }: { topic: Topic }) {
 export default function SyllabusView() {
   const { toggleTopic, isCompleted } = useProgress();
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
-
-  const findTopic = (topicId: string) => {
-    return syllabus.flatMap(unit => unit.topics).find(t => t.id === topicId);
-  }
 
   return (
     <div>
