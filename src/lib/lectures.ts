@@ -739,11 +739,11 @@ A common schedule like \`α_t = 1/sqrt(t)\` balances these two requirements.
 **The Academic Standard:**
 - **Comparison Test:** If your series is smaller than a known convergent series, it must also converge.
 - **Alternating Series Test:** If terms decrease in magnitude and alternate in sign, the series converges.
-- **Ratio Test:** If the limit of the ratio of consecutive terms \`|a_{n+1}/a_n|\` is less than 1, the series converges absolutely.
+- **Ratio Test:** If the limit of the ratio of consecutive terms \`|a_{n+1}/a_n}|\` is less than 1, the series converges absolutely.
 
 **The Engineer's Translation:**
 - **Alternating Series:** This is the behavior that **Momentum** helps with. If the gradient is oscillating back and forth across a ravine (\`+\`, \`-\`, \`+\`, \`-\`), the alternating signs cause standard gradient descent to be slow. Momentum averages these updates, canceling out the side-to-side motion and accelerating progress down the ravine.
-- **Ratio Test:** The ratio \`|a_{n+1}/a_n|\` is a measure of the system's growth rate. In RNNs, this ratio is related to the magnitude of the recurrent weights. If the ratio is > 1, you have **exploding gradients**. If it's < 1, you have **vanishing gradients**. The Ratio Test is the formal statement of this phenomenon.
+- **Ratio Test:** The ratio \`|a_{n+1}/a_n}|\` is a measure of the system's growth rate. In RNNs, this ratio is related to the magnitude of the recurrent weights. If the ratio is > 1, you have **exploding gradients**. If it's < 1, you have **vanishing gradients**. The Ratio Test is the formal statement of this phenomenon.
 
 ---
 
@@ -766,7 +766,7 @@ A common schedule like \`α_t = 1/sqrt(t)\` balances these two requirements.
 ### Radius and Interval of Convergence
 **The Academic Standard:** A power series \`Σ a_n(x-c)^n\` might not converge for all values of \`x\`. The radius of convergence, \`R\`, defines an interval \`(c-R, c+R)\` inside which the series is guaranteed to converge.
 
-**The Engineer's Translation:** This explains why **Normalization** is so important. Many activation functions (like \`tanh\`) are internally computed using Taylor series approximations. These approximations are highly accurate near \`x=0\` but can be wildly inaccurate or numerically unstable for large \`|x|\`. By normalizing all inputs to a layer to be within a range like [-1, 1], we ensure they fall within the "interval of convergence" where the function approximations are well-behaved, leading to stable training.
+**The Engineer's Translation:** This explains why **Normalization** is so important. Many activation functions (like \`tanh\`) are internally computed using Taylor series approximations. These approximations are highly accurate near \`x=0\` but can be wildly inaccurate or numerically unstable for large \`|x|\`. By normalizing all inputs to a layer to be within a range like [-1, 1], we ensure they fall within the "interval of convergence" where the function approximations are well-behaved, leading to a stable training.
 
 ---
 
