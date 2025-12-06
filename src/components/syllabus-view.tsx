@@ -114,26 +114,24 @@ export default function SyllabusView() {
                     if (isOpen) setSelectedTopic(topic);
                     else setSelectedTopic(null);
                   }}>
-                    <div className="grid grid-cols-[auto_1fr_auto] items-center gap-4 p-4 hover:bg-muted/50">
-                        <Checkbox
-                        id={`topic-${topic.id}`}
-                        checked={isCompleted(topic.id)}
-                        onCheckedChange={() => toggleTopic(topic.id)}
-                        className="h-5 w-5"
-                        />
-                        <label htmlFor={`topic-${topic.id}`} className="cursor-pointer font-medium text-sm">
-                        {topic.title}
-                        </label>
-                        <DialogTrigger asChild>
-                            <Button
-                                variant="ghost"
-                                size="sm"
-                                className="flex items-center gap-1 text-sm text-primary hover:underline"
-                            >
-                                Details <ChevronRight className="h-4 w-4" />
-                            </Button>
-                        </DialogTrigger>
-                    </div>
+                    <DialogTrigger asChild>
+                        <div className="grid grid-cols-[auto_1fr] items-center gap-4 p-4 hover:bg-muted/50 cursor-pointer">
+                            <Checkbox
+                                id={`topic-${topic.id}`}
+                                checked={isCompleted(topic.id)}
+                                onCheckedChange={(e) => {
+                                    // Need to stop propagation to prevent the dialog from opening when checkbox is clicked
+                                    e.stopPropagation();
+                                    toggleTopic(topic.id);
+                                }}
+                                className="h-5 w-5"
+                            />
+                            <div className="flex justify-between items-center">
+                                <span className="font-medium text-sm">{topic.title}</span>
+                                <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                            </div>
+                        </div>
+                    </DialogTrigger>
                   </Dialog>
                 ))}
               </div>
