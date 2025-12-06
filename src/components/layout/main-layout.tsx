@@ -1,18 +1,15 @@
 'use client';
-import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
 import { Header } from './header';
-import { SidebarNav } from './sidebar-nav';
+import { usePathname } from 'next/navigation';
 
 export function MainLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   return (
-    <SidebarProvider>
-      <SidebarNav />
-      <SidebarInset>
-        <Header />
-        <main className="flex-1 items-start gap-4 p-4 sm:px-6 sm:py-6 md:gap-8">
-          {children}
-        </main>
-      </SidebarInset>
-    </SidebarProvider>
+    <div className="flex min-h-screen w-full flex-col">
+      <Header />
+      <main className="flex-1 items-start gap-4 p-4 sm:px-6 sm:py-6 md:gap-8 mb-16 md:mb-0">
+        {children}
+      </main>
+    </div>
   );
 }
