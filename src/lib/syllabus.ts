@@ -14,8 +14,8 @@ export const syllabus: Syllabus = [
         academicStandard: 'A limit describes the value f(x) approaches as x gets arbitrarily close to c. Notation: lim (x->c) f(x) = L. Key Concept: The limit exists if and only if the left-hand limit equals the right-hand limit.',
         engineersTranslation: 'This is the foundational logic of the Derivative. In Backpropagation, we cannot calculate the slope at a single point without conceptually "approaching" it from two sides to find the tangent.',
         practiceProblems: [
-          { question: 'Evaluate lim (x->2) of (x^2 - 4)/(x - 2).', difficulty: 'Easy' },
-          { question: 'Given the graph of an activation function, find the limit as x approaches 0.', difficulty: 'Easy' },
+          { question: 'Evaluate lim (x->2) of (x^2 - 4)/(x - 2).', difficulty: 'Easy', answer: 'Factor the numerator to (x-2)(x+2), cancel (x-2), then substitute x=2 into (x+2) to get 4.' },
+          { question: 'Given the graph of an activation function, find the limit as x approaches 0.', difficulty: 'Easy', answer: 'Visually inspect the y-value the function approaches from both the left and the right of x=0. If they meet, that is the limit.' },
         ],
       },
       {
@@ -25,7 +25,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'Visual inspection. If the graph lines from the left and right meet at a specific y-value (even if there is an open circle/hole there), that y-value is the limit. Pitfall: If there is a "jump" (gap) in the line, the limit does not exist (DNE).',
         engineersTranslation: 'This is Visualizing Convergence. When training a model, you plot the Loss vs. Epochs. If the line jumps erratically, your model isn\'t converging (limit DNE). If it smooths out to a flat line, it has reached a limit (convergence).',
         practiceProblems: [
-          { question: 'Use a table of values to estimate lim (x->0) of (e^x - 1)/x.', difficulty: 'Medium' },
+          { question: 'Use a table of values to estimate lim (x->0) of (e^x - 1)/x.', difficulty: 'Medium', answer: 'By testing values like x=0.1, 0.01, and 0.001, you will see the output approaches 1. This is the definition of the derivative of e^x at x=0.' },
         ],
       },
       {
@@ -43,8 +43,8 @@ export const syllabus: Syllabus = [
         academicStandard: 'Sum: lim(f+g) = lim f + lim g. Product: lim(f*g) = lim f * lim g. Constant: lim(k*f) = k * lim f.',
         engineersTranslation: 'Computational Graphs (TensorFlow/PyTorch). These libraries break complex equations into small nodes. Limit laws guarantee that computing gradients node-by-node and adding them up gives the correct total gradient.',
         practiceProblems: [
-          { question: 'Find lim (x->inf) of (3x^2 - x + 4)/(2x^2 + 5x - 8) to analyze model end-behavior.', difficulty: 'Medium' },
-          { question: 'Calculate the limit of a piecewise activation function at a boundary point.', difficulty: 'Hard' },
+          { question: 'Find lim (x->inf) of (3x^2 - x + 4)/(2x^2 + 5x - 8) to analyze model end-behavior.', difficulty: 'Medium', answer: 'Divide all terms by the highest power (x^2). The limit becomes the ratio of the leading coefficients, which is 3/2.' },
+          { question: 'Calculate the limit of a piecewise activation function at a boundary point.', difficulty: 'Hard', answer: 'Calculate the limit from the left and the right of the boundary. The overall limit exists only if the left-hand and right-hand limits are equal.' },
         ],
       },
       {
@@ -94,7 +94,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'The 3 Rules: 1. f(c) is defined. 2. lim(x->c) f(x) exists. 3. The Limit = The Function Value.',
         engineersTranslation: 'Data Integrity / Smoothness. Activation Functions. We prefer functions like ReLU or Sigmoid because they are continuous. A broken (discontinuous) activation function breaks the chain rule in Backpropagation.',
         practiceProblems: [
-          { question: 'Determine if a given activation function is continuous at all points.', difficulty: 'Medium' }
+          { question: 'Determine if a given activation function is continuous at all points.', difficulty: 'Medium', answer: 'An activation function is continuous if its graph can be drawn without lifting the pen. Check for any jumps, holes, or vertical asymptotes.' }
         ],
       },
       {
@@ -136,7 +136,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'If f is continuous on [a, b] and k is between f(a) and f(b), there must be some c where f(c) = k. To go from -5 to +5 without jumping, you must cross 0.',
         engineersTranslation: 'Decision Boundaries. In classification (Cat vs. Dog), if one side of the data space is "Cat" (1) and the other is "Dog" (-1), there must be a "Decision Boundary" (0) somewhere in between where the model is unsure. IVT guarantees this boundary exists.',
         practiceProblems: [
-          { question: 'Use IVT to show that a loss function must have a minimum within a given parameter range.', difficulty: 'Hard' }
+          { question: 'Use IVT to show that a loss function must have a minimum within a given parameter range.', difficulty: 'Hard', answer: 'If the loss function is continuous and you can find two parameter values where the derivative of the loss has opposite signs, the IVT guarantees there is a point between them where the derivative is zero, indicating a local minimum or stationary point.' }
         ],
       },
     ],
@@ -154,7 +154,7 @@ export const syllabus: Syllabus = [
             academicStandard: 'Average Rate: Slope of the Secant Line between two points. (f(b) - f(a))/(b - a). Instantaneous Rate: Slope of the Tangent Line at a single point. As the two points get closer (b->a), the Average Rate becomes the Instantaneous Rate.',
             engineersTranslation: 'The Learning Signal. We start with an "Average Error" over a batch of data, but we want to know the "Instantaneous" direction to move for each specific weight to improve the model.',
             practiceProblems: [
-              { question: 'Find the derivative of a simple cost function like f(w) = w^2 using the limit definition.', difficulty: 'Medium' }
+              { question: 'Find the derivative of a simple cost function like f(w) = w^2 using the limit definition.', difficulty: 'Medium', answer: 'f\'(w) = lim(h->0) [(w+h)^2 - w^2]/h = lim(h->0) [w^2 + 2wh + h^2 - w^2]/h = lim(h->0) [2wh + h^2]/h = lim(h->0) 2w + h = 2w.' }
             ],
         },
         {
@@ -188,7 +188,7 @@ export const syllabus: Syllabus = [
             academicStandard: 'Rule: d/dx(x^n) = n*x^(n-1). Example: d/dx(x^3) = 3x^2.',
             engineersTranslation: 'Polynomial Regression. If you are fitting a curve y = ax^2 + bx + c, the Power Rule tells you exactly how to update a, b, and c to reduce error.',
             practiceProblems: [
-              { question: 'Find the derivative of a polynomial regression model f(w) = 3w^4 - 5w^2 + 2.', difficulty: 'Easy' }
+              { question: 'Find the derivative of a polynomial regression model f(w) = 3w^4 - 5w^2 + 2.', difficulty: 'Easy', answer: 'Using the power rule, f\'(w) = 12w^3 - 10w.' }
             ],
         },
         {
@@ -214,7 +214,7 @@ export const syllabus: Syllabus = [
             academicStandard: 'Rule: d/dx[f(x)g(x)] = f(x)g\'(x) + g(x)f\'(x).',
             engineersTranslation: 'Attention Mechanisms (Transformers) & Gates (LSTMs). In modern AI, we often multiply two signals together (e.g., "Input" x "Forget Gate"). To backpropagate through this multiplication, the Product Rule is essential.',
             practiceProblems: [
-              { question: 'Differentiate a function representing interacting features, y = (w_1*x^2+1)(w_2*x^3-1).', difficulty: 'Medium' }
+              { question: 'Differentiate a function representing interacting features, y = (w_1*x^2+1)(w_2*x^3-1).', difficulty: 'Medium', answer: 'Let f(x) = w_1*x^2+1 and g(x) = w_2*x^3-1. Then f\'(x) = 2w_1x and g\'(x) = 3w_2x^2. The derivative is f\'g + fg\' = (2w_1x)(w_2*x^3-1) + (w_1*x^2+1)(3w_2x^2).' }
             ],
         },
         {
@@ -224,7 +224,7 @@ export const syllabus: Syllabus = [
             academicStandard: 'Rule: d/dx[f(x)/g(x)] = (g(x)f\'(x) - f(x)g\'(x))/[g(x)]^2.',
             engineersTranslation: 'Batch Normalization. When we normalize data (divide by variance), we are creating a quotient. To train a network with Batch Norm, the gradient must flow through this division using the Quotient Rule.',
             practiceProblems: [
-              { question: 'Find the derivative of a normalized output, y = (sin(x))/(x).', difficulty: 'Medium' }
+              { question: 'Find the derivative of a normalized output, y = (sin(x))/(x).', difficulty: 'Medium', answer: 'Using the quotient rule: (x*cos(x) - sin(x)*1) / x^2.' }
             ],
         },
         {
@@ -250,8 +250,8 @@ export const syllabus: Syllabus = [
         academicStandard: 'How to differentiate a "function inside a function" (f(g(x))). Formula: d/dx[f(g(x))] = f\'(g(x)) * g\'(x). "Derivative of the outside x Derivative of the inside."',
         engineersTranslation: 'Backpropagation (The "Blame Game"). A Neural Network is a massive composite function: y = Layer3(Layer2(Layer1(x))). The Chain Rule tells us to multiply the "sensitivity" of Layer 3 x Layer 2 x Layer 1 to find that value.',
         practiceProblems: [
-          { question: 'Find the derivative of a simple 2-layer network activation, f(x) = sigmoid(w*x^2).', difficulty: 'Medium' },
-          { question: 'Differentiate y = (w*x^3 + b)^5.', difficulty: 'Medium' },
+          { question: 'Find the derivative of a simple 2-layer network activation, f(x) = sigmoid(w*x^2).', difficulty: 'Medium', answer: 'f\'(x) = sigmoid\'(w*x^2) * (2wx). The derivative of sigmoid(u) is sigmoid(u)*(1-sigmoid(u)).' },
+          { question: 'Differentiate y = (w*x^3 + b)^5.', difficulty: 'Medium', answer: 'Using the chain rule: y\' = 5(w*x^3 + b)^4 * (3wx^2).' },
         ],
       },
       {
@@ -261,7 +261,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'Problem: Sometimes you can\'t isolate y by itself (e.g., x^2 + y^2 = 25). Method: Differentiate both sides with respect to x. Whenever you touch a y, multiply by dy/dx, then solve for dy/dx.',
         engineersTranslation: 'Decision Boundaries. Implicit differentiation allows us to calculate the normal vector to a decision boundary, which tells us how to "push" a data point across the boundary to change its classification (used in Adversarial Attacks).',
         practiceProblems: [
-          { question: 'Find dw_2/dw_1 for a constraint equation w_1^2 + w_2^2 = 1.', difficulty: 'Hard' }
+          { question: 'Find dw_2/dw_1 for a constraint equation w_1^2 + w_2^2 = 1.', difficulty: 'Hard', answer: 'Differentiating with respect to w_1: 2w_1 + 2w_2 * (dw_2/dw_1) = 0. Solving for dw_2/dw_1 gives -w_1/w_2.' }
         ],
       },
       {
@@ -271,7 +271,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'If (a, b) is on f, then (b, a) is on f^-1. Formula: (f^-1)\'(b) = 1/f\'(a). The slopes are reciprocals.',
         engineersTranslation: 'Encoding vs. Decoding (VAEs/GANs). If a small change in an image causes a huge change in the code (steep slope), then a huge change in the code will cause only a small change in the generated image (shallow slope).',
         practiceProblems: [
-          { question: 'Find the derivative of an inverse activation function like arcsin(x).', difficulty: 'Hard' }
+          { question: 'Find the derivative of an inverse activation function like arcsin(x).', difficulty: 'Hard', answer: 'The derivative of arcsin(x) is 1 / sqrt(1 - x^2).' }
         ],
       },
       {
@@ -313,7 +313,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'Translating math into English sentences. Template: "At time t=5, the [noun] is increasing/decreasing at a rate of [number] [units]."',
         engineersTranslation: 'Gradient Units & Gradient Clipping. If your Loss is "Error" and your Weight is "Param Value", the Gradient dL/dw is "Error per unit of Param Value." If gradients are huge, you must lower your Learning Rate, or you will crash.',
         practiceProblems: [
-          { question: 'A model\'s loss is L(w) = w^3 - 6w^2 + 9w. Find the rate of change of the loss at w=2.', difficulty: 'Easy' }
+          { question: 'A model\'s loss is L(w) = w^3 - 6w^2 + 9w. Find the rate of change of the loss at w=2.', difficulty: 'Easy', answer: 'L\'(w) = 3w^2 - 12w + 9. At w=2, L\'(2) = 3(4) - 12(2) + 9 = 12 - 24 + 9 = -3. The loss is decreasing.' }
         ],
       },
       {
@@ -339,7 +339,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'Two variables changing at the same time, linked by an equation. Differentiate the linking equation with respect to time (t).',
         engineersTranslation: 'Coupled Systems (GANs). A Generator (G) and Discriminator (D) are in a zero-sum game. As G gets better, D gets worse. The "Rate of Improvement" of G is mathematically linked to the "Rate of Failure" of D. If one changes too fast, the system collapses.',
         practiceProblems: [
-          { question: 'A spherical cell in a simulation is growing at 100 µm³/s. How fast is the radius increasing when the radius is 10 µm?', difficulty: 'Hard' }
+          { question: 'A spherical cell in a simulation is growing at 100 µm³/s. How fast is the radius increasing when the radius is 10 µm?', difficulty: 'Hard', answer: 'V = (4/3)πr^3. dV/dt = 4πr^2(dr/dt). 100 = 4π(10^2)(dr/dt). dr/dt = 100 / (400π) = 1/(4π) µm/s.' }
         ],
       },
       {
@@ -373,7 +373,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'If f(x) is continuous and differentiable, there is at least one point c where the instantaneous slope equals the average slope: f\'(c) = (f(b)-f(a))/(b-a).',
         engineersTranslation: 'Guarantees of Existence (Trusting the Gradient). MVT guarantees that there exists a valid path of gradients connecting the start (random weights) and end (trained weights) states. The "average improvement" is supported by the geometry of the loss function.',
         practiceProblems: [
-          { question: 'Verify the Mean Value Theorem for a cost function f(w) = w^3 on the interval [0, 2].', difficulty: 'Medium' }
+          { question: 'Verify the Mean Value Theorem for a cost function f(w) = w^3 on the interval [0, 2].', difficulty: 'Medium', answer: 'f\'(w) = 3w^2. Avg slope = (f(2)-f(0))/(2-0) = 8/2 = 4. Set 3c^2=4, so c = sqrt(4/3) which is in [0, 2].' }
         ],
       },
       {
@@ -423,8 +423,8 @@ export const syllabus: Syllabus = [
         academicStandard: 'If f\'(c)=0: If f\'\'(c) > 0 -> Local Min. If f\'\'(c) < 0 -> Local Max. If f\'\'(c)=0 -> Test Fails.',
         engineersTranslation: 'Stability Analysis (Newton\'s Method). Second Order optimizers use f\'\' to see the curve. If f\'\' > 0 (Concave Up), the optimizer knows it\'s in a bowl and can jump straight to the bottom.',
         practiceProblems: [
-          { question: 'Find the optimal parameters (local extrema) for the loss function L(w) = w^3 - 3w^2 - 9w + 2.', difficulty: 'Medium' },
-          { question: 'Determine the convexity of the function g(x) = xe^x.', difficulty: 'Hard' }
+          { question: 'Find the optimal parameters (local extrema) for the loss function L(w) = w^3 - 3w^2 - 9w + 2.', difficulty: 'Medium', answer: 'L\'(w) = 3w^2 - 6w - 9 = 3(w-3)(w+1). Critical points at w=3, w=-1. L\'\'(w) = 6w - 6. L\'\'(3)=12 > 0 (Local Min). L\'\'(-1)=-12 < 0 (Local Max).' },
+          { question: 'Determine the convexity of the function g(x) = xe^x.', difficulty: 'Hard', answer: 'g\'(x)=e^x+xe^x. g\'\'(x)=e^x+e^x+xe^x = 2e^x+xe^x = e^x(2+x). The function is convex (concave up) where g\'\'(x) > 0, which is for x > -2.' }
         ],
       },
       {
@@ -442,7 +442,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'Word problems about maximizing area or minimizing cost. Write primary equation, use constraints, take derivative, set to 0, solve.',
         engineersTranslation: 'The Loss Function Design. Primary Equation: Loss = (Prediction - Target)^2. Constraint: Weights cannot be too large (L2 Regularization). The computer sets the derivative to 0 via iteration.',
         practiceProblems: [
-          { question: 'Find the dimensions of a rectangular data batch with maximum area that can be processed with a fixed memory budget.', difficulty: 'Hard' }
+          { question: 'Find the dimensions of a rectangular data batch with maximum area that can be processed with a fixed memory budget.', difficulty: 'Hard', answer: 'Let memory be perimeter P=2L+2W. Area A=L*W. From constraint, L = P/2 - W. A(W)=(P/2 - W)W. A\'(W)=P/2 - 2W = 0. W=P/4. This gives a square batch, which maximizes area for a fixed perimeter.' }
         ],
       },
       {
@@ -484,7 +484,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'Part 1: d/dx ∫(a to x) f(t)dt = f(x). Part 2: ∫(a to b) f\'(x)dx = f(b) - f(a). The integral of the rate of change is the Net Change.',
         engineersTranslation: 'The "Undo" Button (Conservative Fields). FTC guarantees that if we sum up all our gradient steps, we have effectively moved from a high-loss state f(a) to a low-loss state f(b).',
         practiceProblems: [
-          { question: 'Evaluate the definite integral of a simple probability density function like p(x) = 2x from 0 to 1.', difficulty: 'Easy' }
+          { question: 'Evaluate the definite integral of a simple probability density function like p(x) = 2x from 0 to 1.', difficulty: 'Easy', answer: 'The integral of 2x is x^2. Evaluated from 0 to 1, this is 1^2 - 0^2 = 1, which represents the total probability.' }
         ],
       },
       {
@@ -518,7 +518,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'When the integral looks messy (Chain Rule in reverse). Let u = inner function, find du, swap, integrate, swap back.',
         engineersTranslation: 'Feature Transformation / Kernel Methods. We define a new variable u (a feature map) to make the space linear, making the problem easier to solve. U-Sub is the manual version of what a Kernel SVM does.',
         practiceProblems: [
-          { question: 'Integrate ∫2x * exp(x^2) dx, a common form in Gaussian distributions.', difficulty: 'Medium' }
+          { question: 'Integrate ∫2x * exp(x^2) dx, a common form in Gaussian distributions.', difficulty: 'Medium', answer: 'Let u = x^2, so du = 2x dx. The integral becomes ∫e^u du = e^u + C. Substituting back, we get e^(x^2) + C.' }
         ],
       },
       {
@@ -536,7 +536,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'Product Rule in Reverse. Formula: ∫u dv = uv - ∫v du.',
         engineersTranslation: 'Expectation Maximization (EM). Many derivations in advanced Probabilistic ML (like for VAEs) require Integration by Parts to shift a derivative from one term to another inside an expectation integral.',
         practiceProblems: [
-          { question: 'Find the integral of ∫x * p(x) dx where p(x) is a probability density function, to find the expected value.', difficulty: 'Hard' }
+          { question: 'Find the integral of ∫x * p(x) dx where p(x) is a probability density function, to find the expected value.', difficulty: 'Hard', answer: 'This requires Integration by Parts. Let u=x and dv=p(x)dx. Then find du and v, and apply the formula. The result gives the mean of the distribution.' }
         ],
       },
       {
@@ -546,7 +546,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'Breaking a big fraction 1/((x-2)(x+3)) into small chunks A/(x-2) + B/(x+3).',
         engineersTranslation: 'Independent Component Analysis (ICA). We take a complex, mixed signal (the big fraction) and try to separate it into its independent source signals (the partial fractions).',
         practiceProblems: [
-          { question: 'Evaluate ∫(5x-3)/(x^2-2x-3) dx.', difficulty: 'Hard' }
+          { question: 'Evaluate ∫(5x-3)/(x^2-2x-3) dx.', difficulty: 'Hard', answer: 'Factor the denominator to (x-3)(x+1). Use partial fractions to get A/(x-3) + B/(x+1). Solve for A and B to find A=3, B=2. Integrate to get 3ln|x-3| + 2ln|x+1| + C.' }
         ],
       },
       {
@@ -572,7 +572,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'Translating a sentence into an equation involving a derivative. Example: "The rate of growth of a population is proportional to its size" -> dP/dt = kP.',
         engineersTranslation: 'State Space Modeling / Latent Dynamics. We write a model for how a hidden state changes: d(Interest)/dt = a(Clicked Video) - b(Time Decay). Learning a and b is "System Identification".',
         practiceProblems: [
-          { question: 'Write a differential equation for "the rate of learning is proportional to the amount of material remaining to be learned."', difficulty: 'Easy' }
+          { question: 'Write a differential equation for "the rate of learning is proportional to the amount of material remaining to be learned."', difficulty: 'Easy', answer: 'Let L be the total material and l(t) be the amount learned. Then d(l)/dt = k(L - l(t)). This is a model for diminishing returns in learning.' }
         ],
       },
       {
@@ -598,7 +598,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'Algorithm: y(n+1) = y(n) + h * f\'(xn, yn).',
         engineersTranslation: 'Discretization / Residual Networks (ResNets). A ResNet block is defined as: output = input + function(input). This is mathematically identical to one step of Euler\'s Method. A Deep ResNet is an Euler solver for a DE.',
         practiceProblems: [
-          { question: "Use Euler's method with step size h=0.1 to approximate the state w(0.2) for dw/dt = w+t, w(0)=1.", difficulty: 'Hard' }
+          { question: "Use Euler's method with step size h=0.1 to approximate the state w(0.2) for dw/dt = w+t, w(0)=1.", difficulty: 'Hard', answer: 'w(0.1) ≈ w(0) + 0.1*(w(0)+0) = 1 + 0.1*1 = 1.1. Then, w(0.2) ≈ w(0.1) + 0.1*(w(0.1)+0.1) = 1.1 + 0.1*(1.1+0.1) = 1.1 + 0.12 = 1.22.' }
         ],
       },
       {
@@ -624,7 +624,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'The equation dP/dt = kP(1 - P/L). Growth is exponential at first, but slows as it hits the Carrying Capacity (L). Solution is the "S-Curve".',
         engineersTranslation: 'Saturation / The Sigmoid Activation Function. The sigmoid function is the solution to a logistic DE. We use it in binary classifiers to force the output between 0 and 1, representing a probability.',
         practiceProblems: [
-          { question: 'The adoption of a new software follows dP/dt = 0.02P(1 - P/5000). What is the market saturation point (carrying capacity)?', difficulty: 'Medium' }
+          { question: 'The adoption of a new software follows dP/dt = 0.02P(1 - P/5000). What is the market saturation point (carrying capacity)?', difficulty: 'Medium', answer: 'The logistic model is dP/dt = kP(1 - P/L). Comparing the terms, the carrying capacity L is 5000 users.' }
         ],
       },
     ]
@@ -666,7 +666,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'Area = ∫(Top(x) - Bottom(x))dx. If curves cross, you must split the integral. Sometimes easier to integrate sideways (Right(y) - Left(y))dy.',
         engineersTranslation: 'Discrepancy / Gap Metric (IoU & ROC Curves). In Object Detection, we use this to calculate the overlap (Intersection over Union) of predicted and truth boxes. For ROC curves, the Area Under the Curve (AUC) is good.',
         practiceProblems: [
-          { question: 'Find the area between the ROC curve of a perfect classifier (y=1) and a random classifier (y=x).', difficulty: 'Medium' }
+          { question: 'Find the area between the ROC curve of a perfect classifier (y=1) and a random classifier (y=x).', difficulty: 'Medium', answer: 'The area is ∫(from 0 to 1) of (1 - x)dx. The integral of 1 is x, integral of x is x^2/2. Evaluating from 0 to 1 gives [x - x^2/2]_0^1 = (1 - 1/2) - 0 = 0.5. This area represents the performance gain over random guessing.' }
         ],
       },
       {
@@ -684,7 +684,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'Take a curve, spin it around an axis to create a 3D solid. Disc Method: V = π∫[R(x)]^2 dx. Washer Method: V = π∫(R_outer^2 - R_inner^2)dx.',
         engineersTranslation: 'Latent Space Manifolds (NeRFs). To create a 3D avatar from 2D photos, we shoot "rays" through the scene. To render a pixel, we calculate the "density" accumulated along that ray, similar to the Disc Method.',
         practiceProblems: [
-          { question: 'Find the volume of the solid generated by rotating the region bounded by a distribution p(x), x=4, and y=0 about the x-axis.', difficulty: 'Hard' }
+          { question: 'Find the volume of the solid generated by rotating the region bounded by a distribution p(x), x=4, and y=0 about the x-axis.', difficulty: 'Hard', answer: 'This requires setting up the disc method integral: V = π ∫(from a to b) [p(x)]^2 dx. The exact value depends on the function p(x).' }
         ],
       },
       {
@@ -694,7 +694,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'Length = ∫(a to b) sqrt(1 + [f\'(x)]^2)dx. The sum of millions of tiny Pythagorean triangles.',
         engineersTranslation: 'Geodesic Distance / The Path of Gradient Descent. Arc Length measures the actual distance the optimizer traveled. If Arc Length is huge but displacement is small, your Learning Rate is too high (bouncing around).',
         practiceProblems: [
-          { question: 'Find the arc length of the curve y = (2/3)x^(3/2) from x=0 to x=3.', difficulty: 'Hard' }
+          { question: 'Find the arc length of the curve y = (2/3)x^(3/2) from x=0 to x=3.', difficulty: 'Hard', answer: 'y\' = x^(1/2). (y\')^2 = x. Arc length L = ∫(from 0 to 3) sqrt(1+x)dx. Let u=1+x, du=dx. ∫sqrt(u)du = (2/3)u^(3/2). Evaluate from u=1 to u=4 to get (2/3)(8 - 1) = 14/3.' }
         ],
       },
     ]
@@ -728,7 +728,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'A function that outputs a vector: r(t) = <x(t), y(t)>. Differentiate each component separately. v(t) = r\'(t) = <x\'(t), y\'(t)>.',
         engineersTranslation: 'The Gradient Vector (The Core of All AI). Your Model is a vector function. The Gradient is a vector pointing in the direction of steepest ascent. Update: w_new = w_old - η*v(t).',
         practiceProblems: [
-          { question: 'A model\'s parameters are defined by w1=t^2, w2=t^3-3t. Find the direction of the gradient at t=2.', difficulty: 'Medium' }
+          { question: 'A model\'s parameters are defined by w1=t^2, w2=t^3-3t. Find the direction of the gradient at t=2.', difficulty: 'Medium', answer: 'The velocity vector is v(t) = <2t, 3t^2-3>. At t=2, v(2) = <4, 9>. This vector indicates the direction of steepest ascent for the parameters at that time.' }
         ],
       },
       {
@@ -754,7 +754,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'Area = (1/2)∫(r^2)dθ. We are summing Pizza Slices (Sectors), not rectangles.',
         engineersTranslation: 'Radial Basis Functions (RBFs) & Gaussian Kernels. Many datasets (like a bullseye) can\'t be separated by a line. But in Polar Coordinates, it becomes simple vertical lines. Calculating area in these regions is crucial for Anomaly Detection.',
         practiceProblems: [
-          { question: 'Find the area of one petal of the rose curve r = 3sin(2θ) which can represent cyclical feature importance.', difficulty: 'Hard' }
+          { question: 'Find the area of one petal of the rose curve r = 3sin(2θ) which can represent cyclical feature importance.', difficulty: 'Hard', answer: 'One petal is traced from θ=0 to θ=π/2. Area = (1/2)∫(from 0 to π/2) [3sin(2θ)]^2 dθ = (9/2)∫sin^2(2θ)dθ. Use the power-reducing identity for sin^2 to solve. The answer is 9π/8.' }
         ],
       },
     ]
@@ -804,7 +804,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'Harmonic: Σ(1/n) DIVERGES. p-Series: Σ(1/n^p) converges if p>1.',
         engineersTranslation: 'Decay Schedules / Learning Rate Decay. If learning rate αt = 1/t (Harmonic), you can travel an infinite distance in weight space. If αt = 1/t^2 (p-series, p=2), you can only travel a finite total distance.',
         practiceProblems: [
-          { question: 'Does the series Σ(n=1 to inf) of 1/n^2 converge, representing a stable process?', difficulty: 'Medium' }
+          { question: 'Does the series Σ(n=1 to inf) of 1/n^2 converge, representing a stable process?', difficulty: 'Medium', answer: 'Yes, this is a p-series with p=2. Since p > 1, the series converges, indicating the process is stable and the accumulated value is finite.' }
         ],
       },
       {
@@ -814,7 +814,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'Comparison: Is my series smaller than a known convergent series? Alternating: 1 - 1/2 + 1/3... converges more easily. Ratio Test: Look at the ratio of |a(n+1)/a(n)|. If <1, it converges.',
         engineersTranslation: 'Dominant Terms & Oscillations. Alternating: Momentum helps cancel out oscillating gradients. Ratio Test: This is the math behind Lipschitz Continuity. It measures how fast the function is growing (Gradient Explosion).',
         practiceProblems: [
-          { question: 'Determine if Σ(n=1 to inf) of ((-1)^n)/n converges absolutely, conditionally, or diverges.', difficulty: 'Hard' }
+          { question: 'Determine if Σ(n=1 to inf) of ((-1)^n)/n converges absolutely, conditionally, or diverges.', difficulty: 'Hard', answer: 'The series of absolute values is the harmonic series Σ(1/n), which diverges. However, the alternating series itself converges by the Alternating Series Test. Therefore, it converges conditionally.' }
         ],
       },
       {
@@ -824,7 +824,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'Any smooth curve can be faked with a polynomial. Pn(x) = f(c) + f\'(c)(x-c) + (f\'\'(c)/2!)(x-c)^2...',
         engineersTranslation: 'Optimization Orders (The Heart of Optimization). Gradient Descent: Uses the 1st Order Taylor Approximation (assumes flat plane). Newton\'s Method: Uses the 2nd Order (assumes parabola).',
         practiceProblems: [
-          { question: 'Find the Maclaurin series for f(x) = e^x to approximate the exponential function.', difficulty: 'Medium' }
+          { question: 'Find the Maclaurin series for f(x) = e^x to approximate the exponential function.', difficulty: 'Medium', answer: 'f(0)=1, f\'(0)=1, f\'\'(0)=1, etc. The series is Σ (from n=0 to inf) of x^n / n! = 1 + x + x^2/2! + x^3/3! + ...' }
         ],
       },
       {
@@ -834,7 +834,7 @@ export const syllabus: Syllabus = [
         academicStandard: 'If I stop at term 5, how wrong is my answer? The error is determined by the next term in the sequence.',
         engineersTranslation: 'Trust Regions (TRPO). We want to update our AI, but not too much. The Lagrange Error Bound tells us how far we can step before our approximation becomes garbage. We use this to set the "Trust Region" size.',
         practiceProblems: [
-          { question: 'Find the second-order Taylor expansion of a loss function f(x) around a point x=1 to create a local quadratic approximation.', difficulty: 'Hard' }
+          { question: 'Find the second-order Taylor expansion of a loss function f(x) around a point x=1 to create a local quadratic approximation.', difficulty: 'Hard', answer: 'The expansion is P2(x) = f(1) + f\'(1)(x-1) + (f\'\'(1)/2)(x-1)^2. You need to calculate the function value, first derivative, and second derivative at x=1.' }
         ],
       },
       {

@@ -10,13 +10,47 @@ import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useProgress } from '@/contexts/progress-context';
 import { syllabus } from '@/lib/syllabus';
-import type { Topic } from '@/lib/types';
+import type { PracticeProblem, Topic } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { CheckCircle2, ChevronRight, FileText, BookOpen, BrainCircuit, MessageSquareQuote } from 'lucide-react';
+import { CheckCircle2, ChevronRight, FileText, BookOpen, BrainCircuit, MessageSquareQuote, Lightbulb } from 'lucide-react';
 import { useState } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from './ui/button';
 import { LectureNotes } from './lecture-notes';
+import { DialogTrigger } from './ui/dialog';
+
+function PracticeProblemView({ problem, index }: { problem: PracticeProblem, index: number }) {
+  const [showAnswer, setShowAnswer] = useState(false);
+
+  return (
+    <div key={index} className="flex items-start gap-3 rounded-md border p-3">
+      <FileText className="h-5 w-5 flex-shrink-0 text-muted-foreground mt-1" />
+      <div className="flex-1">
+        <p className="font-medium text-sm">{problem.question}</p>
+        <div className="mt-2 flex items-center gap-2">
+            <Badge variant={
+            problem.difficulty === 'Easy' ? 'secondary' :
+            problem.difficulty === 'Medium' ? 'default' : 'destructive'
+            } className={cn(
+            "text-xs",
+            problem.difficulty === 'Medium' && 'bg-accent text-accent-foreground hover:bg-accent/80'
+            )}>
+            {problem.difficulty}
+            </Badge>
+            <Button variant="link" size="sm" className="h-auto p-0 text-xs" onClick={() => setShowAnswer(!showAnswer)}>
+                {showAnswer ? 'Hide' : 'Show'} Answer
+            </Button>
+        </div>
+        {showAnswer && (
+          <div className="mt-2 text-xs text-green-400 p-2 bg-green-950 rounded-md flex items-start gap-2">
+            <Lightbulb className="h-4 w-4 flex-shrink-0 mt-0.5" />
+            <span className="flex-1">{problem.answer}</span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 
 function TopicDetails({ topic }: { topic: Topic }) {
@@ -44,21 +78,7 @@ function TopicDetails({ topic }: { topic: Topic }) {
         <div className="space-y-3 pt-4 border-t">
           <h4 className="font-semibold">Practice Problems</h4>
           {topic.practiceProblems.map((problem, index) => (
-            <div key={index} className="flex items-start gap-3 rounded-md border p-3">
-              <FileText className="h-5 w-5 flex-shrink-0 text-muted-foreground mt-1" />
-              <div className="flex-1">
-                <p className="font-medium text-sm">{problem.question}</p>
-                <Badge variant={
-                  problem.difficulty === 'Easy' ? 'secondary' :
-                  problem.difficulty === 'Medium' ? 'default' : 'destructive'
-                } className={cn(
-                  "mt-2 text-xs",
-                  problem.difficulty === 'Medium' && 'bg-accent text-accent-foreground hover:bg-accent/80'
-                )}>
-                  {problem.difficulty}
-                </Badge>
-              </div>
-            </div>
+            <PracticeProblemView key={index} problem={problem} index={index} />
           ))}
         </div>
       )}

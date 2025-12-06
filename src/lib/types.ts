@@ -1,12 +1,12 @@
 export type PracticeProblem = {
   question: string;
   difficulty: 'Easy' | 'Medium' | 'Hard';
+  answer: string;
 };
 
 export type Topic = {
   id: string;
   title: string;
-  description: string;
   sources: string[];
   practiceProblems: PracticeProblem[];
   academicStandard: string;
